@@ -51,7 +51,7 @@ namespace Dolgozat_Jatek_PT
 
             //5 feladat(?)
             //Console.WriteLine("\n5. feladat: ");
-            //var platformSzerint = jatekadat.Select(x=>x).GroupBy(x=>x.platform).Count();
+            //var platformSzerint = jatekadat.GroupBy(x => x.platform).Select(y => new { nev = y.Key, db = y.Count() });
             //Console.WriteLine();
 
 
@@ -110,6 +110,21 @@ namespace Dolgozat_Jatek_PT
             foreach (var item in nevPlatform)
             {
                 Console.WriteLine($"{item.nev} {item.platform}");
+            }
+
+
+
+            //16
+
+            var tipusonkentPlatform = jatekadat.GroupBy(x=>x.tipus).Select(y=> new {tipusNev = y.Key, platformok = y.Select(z=>z.platform).Distinct().ToList()});
+
+            foreach (var item in tipusonkentPlatform)
+            {
+                Console.WriteLine($"{item.tipusNev}");
+                foreach (var elem in item.platformok)
+                {
+                    Console.WriteLine($"{elem}");
+                }
             }
 
 
